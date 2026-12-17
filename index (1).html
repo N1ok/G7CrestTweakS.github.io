@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G7Crest Tweak$ — твики для игрового ПК</title>
+<meta name="description" content="150+ твиков для Windows: меньше задержки и input lag, больше FPS в GTA 5, Fortnite, Dota 2, Valorant, CS2 и других играх.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#0a0b0d; --surface:#141619; --line:#262a2f;
+  --text:#eef0f8; --muted:#9ba1bf; --accent:#a6f23a; --accent2:#5ee08a; --gold:#ffb84d;
+  --display:'Unbounded','Arial Black',sans-serif; --body:'Manrope','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
+
+/* фон: мягкие светящиеся пятна */
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.glow i:nth-child(1){width:520px;height:520px;background:var(--accent);top:-140px;left:-120px}
+.glow i:nth-child(2){width:460px;height:460px;background:var(--accent2);top:30%;right:-160px;animation-duration:28s;opacity:.22}
+.glow i:nth-child(3){width:420px;height:420px;background:var(--gold);bottom:-180px;left:25%;animation-duration:25s;opacity:.15}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.15)}}
+
+header{position:sticky;top:0;z-index:20;padding:16px 0;background:rgba(10,11,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font:700 18px var(--display);text-decoration:none}
+nav a{margin-left:24px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--text)}
+
+/* кнопки */
+.btn{position:relative;display:inline-block;padding:15px 28px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.main{background:linear-gradient(135deg,var(--accent),#6fe36a);border-color:transparent;color:#0a0c18;box-shadow:0 8px 30px -8px rgba(166,242,58,.55)}
+.btn.main::after,.plan.best .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn.main:hover::after,.plan.best .btn:hover::after{transform:translateX(120%)}
+
+/* hero */
+.hero{padding:96px 0 64px;position:relative}
+.hero h1{font:700 clamp(36px,6.4vw,70px)/1.07 var(--display);max-width:12em;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold),var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero p{margin-top:24px;max-width:34em;color:var(--muted);font-size:19px}
+.cta{margin-top:36px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:56px}
+.stats div{border-left:2px solid var(--accent);padding-left:16px}
+.stats b{display:block;font:700 30px/1.2 var(--display)}
+.stats span{color:var(--muted);font-size:15px}
+.trace{position:absolute;right:0;top:110px;width:min(440px,42%);pointer-events:none}
+.trace path{fill:none;stroke:var(--accent2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease-out .3s forwards;filter:drop-shadow(0 0 8px rgba(166,242,58,.6))}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* бегущая строка с играми */
+.marquee{border-block:1px solid var(--line);background:rgba(20,22,25,.6);overflow:hidden;padding:16px 0}
+.marquee div{display:flex;gap:48px;width:max-content;animation:run 26s linear infinite}
+.marquee span{font:500 20px var(--display);color:var(--muted);white-space:nowrap}
+.marquee span::after{content:"✦";margin-left:48px;color:var(--accent)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:76px 0}
+h2{font:700 clamp(26px,3.8vw,38px)/1.2 var(--display);margin-bottom:12px}
+.lead{color:var(--muted);max-width:36em;margin-bottom:40px}
+
+/* что делает */
+.what{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.what div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.what div:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px -22px var(--accent)}
+.what .ico{font-size:28px;display:block;margin-bottom:12px}
+.what b{display:block;font-weight:700;margin-bottom:4px}
+.what span.t{color:var(--muted);font-size:15.5px}
+
+/* игры */
+.games{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.games li{padding:12px 22px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;transition:transform .2s,border-color .2s,background .2s}
+.games li:hover{transform:translateY(-3px);border-color:var(--accent2);background:#1a1f16}
+.games li.more{border-style:dashed;color:var(--muted);background:none}
+
+/* цены */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px 26px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.plan:hover{transform:translateY(-6px);border-color:var(--accent)}
+.plan .name{color:var(--muted);font-weight:500}
+.plan .price{font:700 46px/1.1 var(--display);margin:10px 0 6px}
+.plan .price small{font:500 18px var(--body);color:var(--muted)}
+.plan .note{color:var(--muted);font-size:15px;margin-bottom:26px;flex:1}
+.plan .btn{text-align:center}
+.plan.best{border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(120deg,var(--gold),var(--accent),var(--accent2),var(--gold)) border-box;border:2px solid transparent;background-size:auto,300% 100%;animation:flow 6s linear infinite}
+.plan.best .btn{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.badge{position:absolute;top:-13px;right:22px;background:var(--gold);color:#1a1405;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+
+
+/* превью приложения */
+.preview{padding:8px 0 88px}
+.stage{position:relative;margin-top:8px}
+.app{background:#0e1012;border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 100px -34px rgba(166,242,58,.32);overflow:hidden;font-size:13.5px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.g7{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#000;border:1px solid var(--line);font:700 10px var(--display);color:var(--text)}
+.body{display:grid;grid-template-columns:190px 1fr}
+.side{padding:16px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 14px;font-weight:700;color:var(--text)}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.side span{padding:8px 12px;border-radius:10px;color:var(--muted)}
+.side span.on{background:var(--accent);color:#0b0d08;font-weight:700}
+.side h6{font:500 10.5px var(--body);color:#6c7279;padding:14px 12px 4px;letter-spacing:.04em}
+.main{padding:20px}
+.main h3{font:700 20px var(--display)}
+.main .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0;padding:10px;border:1px solid var(--line);border-radius:12px}
+.tools em{font-style:normal;color:var(--muted);margin-right:4px;font-size:12.5px}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:#15181b;color:var(--text);font-size:12.5px}
+.apply{margin-left:auto;background:var(--accent);color:#0b0d08;font-weight:700;padding:8px 14px;border-radius:9px}
+.cols{display:grid;grid-template-columns:170px 1fr;gap:14px}
+.cats{border:1px solid var(--line);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;gap:2px;align-self:start}
+.cats h6{font:700 13px var(--body);color:var(--text);padding:2px 10px 8px}
+.cats div{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;color:var(--muted)}
+.cats .on{background:var(--accent);color:#0b0d08;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tw{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#101214;display:grid;grid-template-columns:1fr auto;gap:5px 12px;transition:border-color .25s,transform .2s}
+.tw:hover{transform:translateY(-2px)}
+.tw.on{border-color:rgba(166,242,58,.55)}
+.tw b{font-weight:700}
+.tw p{grid-column:1;color:var(--muted);font-size:12px}
+.tw .tags{grid-column:1;font-size:11.5px;display:flex;gap:10px}
+.ok{color:#4fd37a}.warn{color:#f0a73a}
+.done{display:none;color:var(--accent);font-weight:500}
+.tw.on .done{display:inline}
+.sw{grid-column:2;grid-row:1;width:42px;height:24px;border-radius:999px;background:#2b2f33;position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#e6e8ea;transition:transform .25s,background .25s}
+.tw.on .sw{background:var(--accent)}
+.tw.on .sw::after{transform:translateX(18px);background:#111}
+.float{position:absolute;background:rgba(20,22,25,.92);border:1px solid var(--line);border-radius:14px;padding:10px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 44px -16px #000;animation:bob 6s ease-in-out infinite alternate;font-size:13px}
+@keyframes bob{to{transform:translateY(-12px)}}
+.f1{top:-26px;right:3%;display:flex;gap:20px}
+.f1 div{text-align:center;line-height:1.25}
+.f1 b{display:block;color:var(--accent);font-size:16px}
+.f1 span{color:var(--muted);font-size:11.5px}
+.f2{bottom:-26px;left:3%;color:var(--accent);font-weight:700;animation-delay:-2s}
+.f3{right:-10px;bottom:22%;animation-delay:-4s}
+.f3 b{color:var(--accent)}
+.caption{text-align:center;color:var(--muted);font-size:14px;margin-top:48px}
+@media (max-width:820px){
+  .body{grid-template-columns:1fr}
+  .side,.cats,.f3{display:none}
+  .cols,.cards{grid-template-columns:1fr}
+  .float{position:static;animation:none;margin-top:12px}
+  .f1{justify-content:space-around}
+  .caption{margin-top:20px}
+}
+
+/* FAQ */
+.faq{max-width:780px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px;transition:border-color .2s}
+details:hover,details[open]{border-color:var(--accent)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 26px/1 var(--body);color:var(--accent);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--muted);animation:open .35s ease}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+details b.k{color:var(--text)}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* появление при прокрутке */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .plans,.what{grid-template-columns:1fr}
+  .trace{display:none}
+  nav a{margin-left:14px}
+  .hero{padding:60px 0 48px}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .trace path{stroke-dashoffset:0}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">G7Crest Tweak$</a>
+    <nav><a href="#what">Что делает</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Меньше задержки. <span>Больше FPS.</span></h1>
+      <p>Более 150 твиков для Windows: настраивают систему под игры, отключают лишнее и убирают input lag.</p>
+      <div class="cta"><a class="btn main" href="#prices">Выбрать тариф</a></div>
+      <div class="stats">
+        <div><b><span data-count="150">150</span>+</b><span>твиков в наборе</span></div>
+        <div><b>от 30 ₽</b><span>за месяц</span></div>
+        <div><b>179 ₽</b><span>и навсегда</span></div>
+      </div>
+      <svg class="trace" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M0 100 L40 96 L70 104 L100 90 L130 98 L160 60 L190 94 L230 88 L260 40 L290 84 L330 78 L360 30 L390 70 L430 64 L460 22 L520 18"/>
+      </svg>
+    </div>
+  </div>
+
+
+  <section class="preview" id="app">
+    <div class="wrap">
+      <h2 class="reveal">Так выглядит программа</h2>
+      <p class="lead reveal">Выбирай твики по категориям, применяй в один клик и откатывай, если что-то не понравилось.</p>
+      <div class="stage reveal">
+        <div class="float f1" aria-hidden="true"><div><b>88%</b><span>ЦП</span></div><div><b>5%</b><span>ГП</span></div><div><b>80%</b><span>ОЗУ</span></div><div><b>12</b><span>Пинг</span></div></div>
+        <div class="app">
+          <div class="bar"><span class="g7">G7</span>G7Crest Tweak$ — оптимизатор Windows для игр</div>
+          <div class="body">
+            <div class="side" aria-hidden="true">
+              <div class="brand"><span class="g7" style="width:34px;height:34px;font-size:13px">G7</span><div>G7Crest Tweak$<small>оптимизатор для игр</small></div></div>
+              <span>Главная</span><span class="on">Ускорить Windows</span><span>Игры</span><span>Лучший сервер</span>
+              <h6>ЯДРА И ПРЕРЫВАНИЯ</h6><span>Привязка ядер (IRQ)</span><span>Мышь и клавиатура</span>
+              <h6>СИСТЕМА</h6><span>Сеть и пинг</span><span>Очистка</span><span>История и откат</span>
+            </div>
+            <div class="main">
+              <h3>Ускорить Windows</h3>
+              <div class="sub">FPS, Input Lag, пинг, службы, приватность. Каждое изменение запоминается — откат в один клик.</div>
+              <div class="tools"><em>Отметить:</em><span class="chip">★ Рекомендуемые</span><span class="chip">Все безопасные</span><span class="chip">Снять</span><span class="apply">Применить выбранное — <span id="cnt">3</span></span></div>
+              <div class="cols">
+                <div class="cats" aria-hidden="true"><h6>Категории твиков</h6><div class="on"><span>Все твики</span><span>217</span></div><div><span>FPS / Игры</span><span>15</span></div><div><span>Input Lag</span><span>13</span></div><div><span>Сеть / Пинг</span><span>25</span></div><div><span>Службы</span><span>54</span></div><div><span>Приватность</span><span>29</span></div></div>
+                <div class="cards"><button class="tw on" aria-pressed="true"><b>Game Mode → ВКЛ</b><span class="sw"></span><p>Игровой режим Windows: меньше фоновых задач и прерываний во время игры.</p><span class="tags"><span class="ok">● Безопасно</span><span class="done">✓ применено</span></span></button><button class="tw on" aria-pressed="true"><b>Game DVR → ВЫКЛ</b><span class="sw"></span><p>Отключает фоновую запись Xbox / Game Bar, освобождает GPU и диск.</p><span class="tags"><span class="ok">● Безопасно</span><span class="done">✓ применено</span></span></button><button class="tw on" aria-pressed="true"><b>Xbox Game Bar → ВЫКЛ</b><span class="sw"></span><p>Убирает оверлей Game Bar и всплывающие подсказки при запуске игр.</p><span class="tags"><span class="ok">● Безопасно</span><span class="done">✓ применено</span></span></button><button class="tw" aria-pressed="false"><b>Fullscreen Optimizations → ВЫКЛ</b><span class="sw"></span><p>Классический полноэкранный режим. В части игр снижает задержку.</p><span class="tags"><span class="warn">● Осторожно</span><span class="done">✓ применено</span></span></button><button class="tw" aria-pressed="false"><b>Планирование GPU (HAGS)</b><span class="sw"></span><p>Видеокарта сама управляет очередью кадров. Хорошо на новых картах.</p><span class="tags"><span class="warn">● Осторожно</span><span class="done">✓ применено</span></span></button><button class="tw" aria-pressed="false"><b>MMCSS • Приоритет игр</b><span class="sw"></span><p>Повышает приоритет игровых потоков и GPU в планировщике мультимедиа.</p><span class="tags"><span class="ok">● Безопасно</span><span class="done">✓ применено</span></span></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float f3" aria-hidden="true"><b>✓</b> Game Mode → ВКЛ применено</div>
+        <div class="float f2" aria-hidden="true">Лицензия активна</div>
+      </div>
+      <p class="caption reveal">Это демо интерфейса: попробуй нажать на переключатели.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>GTA 5</span><span>Fortnite</span><span>Dota 2</span><span>Valorant</span><span>CS2</span>
+      <span>GTA 5</span><span>Fortnite</span><span>Dota 2</span><span>Valorant</span><span>CS2</span>
+      <span>GTA 5</span><span>Fortnite</span><span>Dota 2</span><span>Valorant</span><span>CS2</span>
+      <span>GTA 5</span><span>Fortnite</span><span>Dota 2</span><span>Valorant</span><span>CS2</span>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <h2 class="reveal">Что делают твики</h2>
+      <p class="lead reveal">Всё применяется на твоём ПК и подстраивает Windows под игры.</p>
+      <div class="what">
+        <div class="reveal" style="--d:.0s"><span class="ico">⚙️</span><b>Оптимизация ПК</b><span class="t">Настройки системы под максимальную производительность.</span></div>
+        <div class="reveal" style="--d:.08s"><span class="ico">🛑</span><b>Отключение служб</b><span class="t">Выключает фоновые службы, которые не нужны в играх.</span></div>
+        <div class="reveal" style="--d:.16s"><span class="ico">🗑</span><b>Удаление программ</b><span class="t">Убирает ненужные программы, которые грузят систему.</span></div>
+        <div class="reveal" style="--d:.0s"><span class="ico">⏱</span><b>Снижение задержек</b><span class="t">Уменьшает delay между действием и откликом.</span></div>
+        <div class="reveal" style="--d:.08s"><span class="ico">🖱</span><b>Без input lag</b><span class="t">Делает управление мышью и клавиатурой отзывчивее.</span></div>
+        <div class="reveal" style="--d:.16s"><span class="ico">🚀</span><b>Больше FPS</b><span class="t">Помогает получить более стабильную и высокую частоту кадров.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="reveal">Подходит для твоих игр</h2>
+      <p class="lead reveal">Твики работают на уровне системы, поэтому помогают не только в этих играх.</p>
+      <ul class="games reveal">
+        <li>GTA 5</li><li>Fortnite</li><li>Dota 2</li><li>Valorant</li><li>CS2</li><li class="more">и многие другие</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2 class="reveal">Цены</h2>
+      <p class="lead reveal">Покупка проходит через FunPay. Выбери срок и нажми на кнопку.</p>
+      <div class="plans">
+        <div class="plan reveal" style="--d:0s">
+          <div class="name">1 месяц</div>
+          <div class="price">30 <small>₽</small></div>
+          <div class="note">Чтобы попробовать твики.</div>
+          <a class="btn" href="https://funpay.com/lots/offer?id=85318425" target="_blank" rel="noopener">Купить на FunPay</a>
+        </div>
+        <div class="plan reveal" style="--d:.1s">
+          <div class="name">3 месяца</div>
+          <div class="price">80 <small>₽</small></div>
+          <div class="note">Выгоднее, чем три раза по месяцу.</div>
+          <a class="btn" href="https://funpay.com/lots/offer?id=85454666" target="_blank" rel="noopener">Купить на FunPay</a>
+        </div>
+        <div class="plan best reveal" style="--d:.2s">
+          <span class="badge">Лучший выбор</span>
+          <div class="name">Навсегда</div>
+          <div class="price">179 <small>₽</small></div>
+          <div class="note">Один платёж, без продлений.</div>
+          <a class="btn" href="https://funpay.com/lots/offer?id=85454788" target="_blank" rel="noopener">Купить на FunPay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="reveal">Частые вопросы</h2>
+      <p class="lead reveal">Не нашёл ответ? Напиши продавцу в чате на FunPay.</p>
+      <div class="faq reveal">
+        <details><summary>Что такое HWID?</summary>
+          <p><b class="k">HWID</b> — это уникальный идентификатор твоего ПК, который строится по его комплектующим. Лицензия привязывается к нему, поэтому ключ работает на том компьютере, где его активировали.</p></details>
+        <details><summary>Что делать, если я поменял комплектующие или ПК?</summary>
+          <p>После замены железа или переезда на новый ПК HWID меняется. Напиши продавцу в чат на FunPay, и привязку обновят.</p></details>
+        <details><summary>Можно ли использовать на нескольких ПК?</summary>
+          <p>Одна лицензия привязана к одному ПК. Для второго компьютера нужна отдельная покупка.</p></details>
+        <details><summary>Как получить твики после оплаты?</summary>
+          <p>Оплати нужный тариф на FunPay. После оплаты продавец передаёт тебе доступ и инструкцию по установке прямо в чате заказа.</p></details>
+        <details><summary>Подойдёт ли это для моей игры?</summary>
+          <p>Твики настраивают Windows, поэтому помогают в большинстве игр: GTA 5, Fortnite, Dota 2, Valorant, CS2 и многих других.</p></details>
+        <details><summary>Можно ли вернуть всё как было?</summary>
+          <p>Перед применением твиков рекомендуем создать точку восстановления Windows. Если что-то не понравится, ты сможешь откатить систему.</p></details>
+        <details><summary>Что значит тариф «Навсегда»?</summary>
+          <p>Ты платишь один раз и пользуешься без продлений. Лицензия остаётся привязанной к твоему HWID.</p></details>
+        <details><summary>Что делать, если возник вопрос или проблема?</summary>
+          <p>Напиши продавцу в чат заказа на FunPay, и он поможет с установкой и настройкой.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© G7Crest Tweak$</span>
+    <span>Покупка через FunPay</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  // демо-переключатели
+  var cnt = document.getElementById('cnt');
+  document.querySelectorAll('.tw').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.classList.toggle('on');
+      b.setAttribute('aria-pressed', on);
+      cnt.textContent = document.querySelectorAll('.tw.on').length;
+    });
+  });
+  // счётчик 150+
+  var c = document.querySelector('[data-count]');
+  if (c && !reduce) {
+    var end = +c.dataset.count, t0 = null;
+    c.textContent = '0';
+    function step(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / 1400, 1);
+      c.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+})();
+</script>
+</body>
+</html>
